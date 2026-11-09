@@ -1,0 +1,27 @@
+<!doctype html><html><meta charset="utf-8"><title>Computer vision: three tasks</title>
+<style>body{font:18px/1.6 system-ui;max-width:1060px;margin:35px auto;padding:0 20px;color:#202b3b;background:#f7f6f2}
+img{width:100%;height:auto}table{border-collapse:collapse}td,th{padding:10px 24px;border:1px solid #ccc;text-align:left}
+code{background:#e8e6df;padding:3px 8px}small{color:#536171}</style>
+<h1>What? Where? Same object?</h1><p>One synthetic scene, three computer vision tasks.</p>
+<img src="demo.gif" alt="Reference and predicted boxes, shape labels and IDs">
+<p>Green: exact reference. Yellow: computed predictions. 40 frames at 8 fps = 5 seconds.</p>
+<h2>1. Classification: what shape is this crop?</h2>
+<p>Accuracy: <b>100.0%</b>. Macro F1: <b>100.0%</b>, using all 80 reference crops.</p>
+<table><tr><th>True / predicted</th><th>Circle</th><th>Square</th></tr>
+<tr><th>Circle</th><td>40</td><td>0</td></tr>
+<tr><th>Square</th><td>0</td><td>40</td></tr></table>
+<p>Precision asks: how many predicted circles are circles? Recall asks: how many true circles did we label correctly?
+F1 balances precision and recall. Macro F1 averages the two class F1 scores equally.</p>
+<h2>2. Detection: where are the shapes?</h2><p>At score ≥ 0.25 and IoU ≥ 0.50:
+<b>80 correct boxes, 0 false alarms, 0 missed shapes.</b><br>
+Precision: 100.0%; recall: 100.0%.<br>
+AP@0.50: <b>100.0%</b>; AP@0.50:0.95: <b>100.0%</b>.</p>
+<p>IoU measures box overlap. AP summarises precision and recall as the confidence threshold changes.
+There is one detection category, “target shape”, so mAP equals AP here. Circle/square labels are evaluated separately.</p>
+<h2>3. Tracking: is it the same shape over time?</h2><p>ID switches: <b>0</b>.
+IDF1: <b>100.0%</b>.<br>IDTP = 80, IDFP = 0, IDFN = 0.</p>
+<p>Watch the IDs before and after the overlap. Good boxes can still carry the wrong IDs.</p>
+<h2>What explains these scores?</h2><p>The paths are separated and the marker is absent. All three tasks succeed on this easy scene.</p>
+<p><b>Scope:</b> this is an educational synthetic demonstration with fixed rules, not a trained model or a real-world benchmark.
+References come from the scene generator before prediction. Every score is recomputed.</p>
+<p>Try <code>python demo.py --easy</code> to separate the paths and remove the marker.</p></html>
