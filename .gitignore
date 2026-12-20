@@ -4,3 +4,7 @@ __pycache__/
 *.pyc
 .env
 .DS_Store
+
+# Course presentation and temporary PowerPoint files
+/presentation.pptx
+~$*.pptx
